@@ -29,10 +29,14 @@ const metrics = [
 export default function AboutUsPage() {
     return (
         <>
-        <section className="relative w-full min-h-[70vh] bg-ocean-dark text-sea-light overflow-hidden">
+        <section className="relative w-full min-h-[70vh] bg-ocean-dark text-sea-light overflow-hidden bg-[radial-gradient(60%_50%_at_85%_0%,rgba(52,153,153,0.35),transparent),radial-gradient(50%_60%_at_0%_100%,rgba(0,103,154,0.4),transparent)]">
             <div className="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-20">
-            <h1 className="text-5xl md:text-6xl font-bold leading-tight">
-                Individually we are one drop, together we are an Ocean.
+            <span className="inline-block rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-sea-light/80 mb-6">
+                PoliTOcean · Politecnico di Torino
+            </span>
+            <h1 className="text-5xl md:text-7xl font-bold leading-[1.05] max-w-4xl">
+                Individually we are one drop, together we are an{" "}
+                <span className="bg-gradient-to-r from-teal to-sonar bg-clip-text text-transparent">Ocean.</span>
             </h1>
             <p className="mt-5 text-lg md:text-xl text-sea-light/80 max-w-2xl">
                 PoliTOcean is the student team of the Polytechnic University of Turin which, since 2017, has been building remotely operated underwater vehicles (ROVs).
@@ -41,9 +45,9 @@ export default function AboutUsPage() {
 
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl">
                 {metrics.map((item) => (
-                <div key={item.label} className="drop-card px-6 py-4 text-ocean-dark">
-                    <div className="text-2xl font-bold">{item.value}</div>
-                    <div className="text-sm uppercase tracking-wide">{item.label}</div>
+                <div key={item.label} className="rounded-2xl border border-white/15 bg-white/5 backdrop-blur px-6 py-4">
+                    <div className="text-3xl font-bold text-sea-light">{item.value}</div>
+                    <div className="text-xs uppercase tracking-widest text-sea-light/60 mt-1">{item.label}</div>
                 </div>
                 ))}
             </div>
@@ -64,7 +68,8 @@ export default function AboutUsPage() {
         <CompetitionTimeline />
 
         <section className="bg-ocean-dark text-sea-light py-20">
-            <div className="max-w-7xl mx-auto px-6">
+            <div className="max-w-[100rem] mx-auto px-6">
+            <p className="text-xs uppercase tracking-[0.25em] text-sonar font-semibold mb-2">{totalMembers} people</p>
             <h2 className="text-4xl md:text-5xl font-bold mb-12 text-sea-light">Meet the Team</h2>
             <Organogram />
             </div>
