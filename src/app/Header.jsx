@@ -8,7 +8,6 @@ const navLinks = [
     { href: "/", label: "Home" },
     { href: "/prototypes", label: "Our Prototypes" },
     { href: "/about-us", label: "About Us" },
-    { href: "/sponsors", label: "Sponsors" },
     { href: "/contact", label: "Contact" },
     { href: "https://forms.gle/wSkuQH84DqKWDomn7", label: "Apply", isApply: true, external: true },
     { href: "/donate", label: "Donate", isDonate: true },
@@ -28,13 +27,13 @@ function NavItem({ href, label, isApply, isDonate, external, onClick, block, act
             ? "font-normal text-ocean-dark bg-sea-light rounded-btn text-center hover:bg-sea-light/85"
             : "font-normal text-ocean-dark bg-sea-light rounded-btn hover:bg-sea-light/85";
     } else if (isApply) {
-        variant = "font-light text-sea-light hover:text-ocean-dark/80";
+        variant = "font-light text-sea-light hover:text-white";
     } else if (active) {
         variant = block
             ? "font-normal text-sea-light bg-sea-light/15 rounded-btn"
             : "font-normal text-sea-light border-b-2 border-sea-light rounded-none";
     } else {
-        variant = "font-light text-sea-light hover:text-ocean-dark/80";
+        variant = "font-light text-sea-light hover:text-white";
     }
 
     const className = `${base} ${variant}`;
@@ -65,7 +64,7 @@ export default function Header() {
                 <PoliTOceanLogo />
             </Link>
 
-            <ul className="hidden md:flex list-none items-center gap-2 ml-auto">
+            <ul className="hidden lg:flex list-none items-center gap-2 ml-auto">
                 {navLinks.map(({ href, label, isApply, isDonate, external }) => (
                 <li key={href}>
                     <NavItem
@@ -85,7 +84,7 @@ export default function Header() {
                 aria-label="Toggle navigation menu"
                 aria-expanded={open}
                 onClick={() => setOpen((v) => !v)}
-                className="md:hidden ml-auto flex flex-col items-center justify-center gap-1.5 w-10 h-10 text-sea-light"
+                className="lg:hidden ml-auto flex flex-col items-center justify-center gap-1.5 w-11 h-11 text-sea-light"
             >
                 <span className={`block h-0.5 w-6 bg-current transition-transform duration-200 ${open ? "translate-y-2 rotate-45" : ""}`} />
                 <span className={`block h-0.5 w-6 bg-current transition-opacity duration-200 ${open ? "opacity-0" : ""}`} />
@@ -94,7 +93,7 @@ export default function Header() {
             </nav>
 
             {open && (
-                <ul className="md:hidden list-none flex flex-col gap-1 mt-2 px-6 pb-4 max-w-[90%] mx-auto">
+                <ul className="lg:hidden list-none flex flex-col gap-1 mt-2 px-6 pb-4 max-w-[90%] mx-auto">
                     {navLinks.map(({ href, label, isApply, isDonate, external }) => (
                         <li key={href}>
                             <NavItem
