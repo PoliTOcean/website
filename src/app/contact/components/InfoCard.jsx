@@ -13,8 +13,8 @@ export default function InfoCard({ icon: Icon, label, value, href, isEmail, subt
     );
 
     return (
-        <div className="flex items-start gap-4">
-            <div className="mt-1 w-10 h-10 rounded-full bg-cyan-400/10 flex items-center justify-center text-white shrink-0">
+        <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-4">
+            <div className="mt-1 w-10 h-10 rounded-full bg-sonar/10 flex items-center justify-center text-white shrink-0">
                 <Icon />
             </div>
             <div>

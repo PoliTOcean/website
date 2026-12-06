@@ -6,7 +6,7 @@ export default function ContactPage() {
     <section className="footer-blend-fix min-h-screen bg-ocean-dark py-20">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-14">
-          <div className="w-16 h-1 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 mb-4" />
+          <div className="w-16 h-1 rounded-full bg-gradient-to-r from-sonar to-blue-deep mb-4" />
           <h1 className="text-5xl md:text-6xl font-extrabold text-white leading-tight">
             Let&apos;s talk. <span className="not-italic">✌🏼</span>
           </h1>
