@@ -32,6 +32,13 @@
   font-display: swap;
 }
 
+/* Arial scaled to Aileron's measured width (about 97%), so text does not jump when the real font loads. */
+@font-face {
+  font-family: "Aileron Fallback";
+  src: local("Arial");
+  size-adjust: 97%;
+}
+
 @theme inline {
   --color-sea-light:   #deeff1;
   --color-ocean-dark:  #00324a;
@@ -40,11 +47,21 @@
   --color-night:       #1d1d1b;
   --color-card-bg:     #f8f8f8;
   --color-placeholder: #b4b3b3;
+  --color-abyss:       #031a28;
+  --color-sonar:       #4fd1d9;
+  --color-sky-deep:    #0A6F9D;
+  --color-sky-darker:  #075074;
+  --color-deep-sea:    #021726;
+  --color-render-bg:   #0a2e49;
+  --color-viewer-a:    #0b2a38;
+  --color-viewer-b:    #0a1620;
+  --color-focus:       #00679a;
+  --color-focus-dark:  #4fd1d9;
 
   --gradient-brand: linear-gradient(90deg, #00679a, #349999);
   --gradient-text:  linear-gradient(90deg, #339999, #0076b0);
 
-  --font-aileron: "Aileron", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  --font-aileron: "Aileron", "Aileron Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI",
                 Roboto, Ubuntu, "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --radius-card: 24px;
@@ -56,13 +73,13 @@
 
 html {
   scrollbar-width: thin;
-  scrollbar-color: #888 #f1f1f1;
+  scrollbar-color: var(--color-teal) var(--color-sea-light);
 }
 
 ::-webkit-scrollbar       { width: 12px; }
-::-webkit-scrollbar-track { background: #f1f1f1; }
-::-webkit-scrollbar-thumb { background: #888; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #555; }
+::-webkit-scrollbar-track { background: var(--color-sea-light); }
+::-webkit-scrollbar-thumb { background: var(--color-teal); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-blue-deep); }
 
 body {
   width: 100%;
@@ -88,7 +105,7 @@ body {
 }
 
 .site-header-wave {
-  --header-wave-color: #00679a;
+  --header-wave-color: var(--color-blue-deep);
   position: relative;
   overflow: visible;
   background: var(--header-wave-color);
@@ -118,6 +135,7 @@ body {
 
 .btn-outline-sea {
   display: inline-block;
+  min-height: 44px;
   padding: 7px 40px;
   border: 2px solid var(--color-sea-light);
   border-radius: var(--radius-btn);
@@ -140,6 +158,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 10px;
+  min-height: 44px;
   padding: 10px 30px;
   border: 2px solid var(--color-sea-light);
   border-radius: var(--radius-btn-lg);
@@ -229,7 +248,8 @@ body {
 
 .drop-card {
   background: var(--color-card-bg);
-  border-radius: 40px;
+  border-radius: 32px;
+  border: 1px solid rgba(0,50,74,0.08);
   box-shadow: 5px 5px 35px 0 rgba(0,50,74,0.30);
   backdrop-filter: blur(17.5px);
 }
@@ -261,9 +281,9 @@ body {
 
 .hero-title {
   font-family: var(--font-aileron);
-  font-size: 74px;
+  font-size: clamp(2.25rem, 9vw, 74px);
   font-weight: 700;
-  line-height: 88.8px;
+  line-height: 1.2;
   color: var(--color-sea-light);
   text-shadow: 1px 2px 25px rgba(235,235,235,0.25);
   white-space: nowrap;
@@ -331,7 +351,7 @@ body {
 
 .prototype-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #349999 transparent;
+  scrollbar-color: var(--color-teal) transparent;
 }
 
 .prototype-scrollbar::-webkit-scrollbar {
@@ -455,5 +475,36 @@ body {
   .sponsor-card {
     opacity: 1;
     transform: none;
+  }
+}
+/* Pointer-follow glow: the element sets --mx/--my on pointermove (see about-us/spotlight.js). */
+.spotlight { position: relative; }
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(52,153,153,0.22), transparent 70%);
+}
+.spotlight:hover::before { opacity: 1; }
+
+/* Keyboard focus: visible on every interactive element, never removed. */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.bg-ocean-dark :focus-visible, .bg-night :focus-visible, .bg-abyss :focus-visible,
+.site-header-wave :focus-visible { outline-color: var(--color-focus-dark); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
