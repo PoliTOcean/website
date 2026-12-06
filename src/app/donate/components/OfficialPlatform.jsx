@@ -2,7 +2,7 @@ import { DONATE_URL } from "./DonateHero";
 
 export default function OfficialPlatform() {
     return (
-        <section className="footer-blend-fix relative overflow-hidden bg-gradient-to-b from-[#0A6F9D] via-[#075074] to-[#021726] py-20 border-t border-white/25">
+        <section className="footer-blend-fix relative overflow-hidden bg-gradient-to-b from-sky-deep via-sky-darker to-deep-sea py-20 border-t border-white/25">
             <div className="absolute inset-0 bubbles-layer" />
             <div className="absolute inset-0 bubbles-layer bubbles-layer-mid" />
             <div className="absolute inset-0 bubbles-layer bubbles-layer-far" />

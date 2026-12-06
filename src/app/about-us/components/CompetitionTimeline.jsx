@@ -61,7 +61,7 @@ function CompetitionCard({ comp, index }) {
 
     return (
         <div className="flex-shrink-0 w-[85vw] sm:w-72 md:w-80 snap-start flex flex-col">
-            <div className="relative group rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:border-cyan-400/40 transition-all duration-300 h-[19rem] flex flex-col">
+            <div className="relative group rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:border-sonar/40 transition-all duration-300 h-[19rem] flex flex-col">
                 <div className="relative h-44 overflow-hidden">
                     {comp.photo && !imgError ? (
                         <Image
@@ -74,18 +74,18 @@ function CompetitionCard({ comp, index }) {
                             onError={() => setImgError(true)}
                         />
                     ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-cyan-900/40 to-blue-900/40 flex items-center justify-center">
+                        <div className="w-full h-full bg-gradient-to-br from-ocean-dark to-blue-deep/40 flex items-center justify-center">
                             <span className="text-sea-light/20 text-sm uppercase tracking-widest">No photo</span>
                         </div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071620] via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-abyss via-transparent to-transparent" />
 
                     <div className="absolute top-3 left-3 bg-ocean-dark/80 backdrop-blur-sm border border-white/10 rounded-lg px-3 py-1">
-                        <span className="text-xs font-bold text-cyan-400 tracking-widest">{comp.year}</span>
+                        <span className="text-xs font-bold text-sonar tracking-widest">{comp.year}</span>
                     </div>
 
                     <div className="absolute top-3 right-3 bg-ocean-dark/80 backdrop-blur-sm border border-white/10 rounded-lg px-3 py-1">
-                        <span className="text-xs font-bold text-cyan-400 tracking-widest">{comp.rov}</span>
+                        <span className="text-xs font-bold text-sonar tracking-widest">{comp.rov}</span>
                     </div>
                 </div>
 
@@ -114,15 +114,15 @@ function CompetitionCard({ comp, index }) {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
-                            <span className="text-xs text-sea-light/50 truncate">{comp.location}</span>
+                            <span className="text-xs text-sea-light/70 truncate">{comp.location}</span>
                         </div>
-                        <h4 className="text-sm font-bold text-sea-light leading-snug line-clamp-3">{comp.theme}</h4>
+                        <h3 className="text-sm font-bold text-sea-light leading-snug line-clamp-3">{comp.theme}</h3>
                     </div>
                 </div>
             </div>
 
             <div className="flex items-center justify-center mt-4 gap-0">
-                <div className="w-3 h-3 rounded-full border-2 border-cyan-400 bg-ocean-dark" />
+                <div className="w-3 h-3 rounded-full border-2 border-sonar bg-ocean-dark" />
             </div>
         </div>
     );
@@ -142,7 +142,7 @@ export default function CompetitionTimeline() {
 
                 <div className="flex items-end justify-between mb-12 gap-4 flex-wrap">
                     <div>
-                        <p className="text-xs uppercase tracking-[0.25em] text-cyan-400 font-semibold mb-2">Since 2018</p>
+                        <p className="text-xs uppercase tracking-[0.25em] text-sonar font-semibold mb-2">Since 2018</p>
                         <h2 className="text-4xl md:text-5xl font-bold">Our Journey</h2>
                         <p className="mt-3 text-sea-light/60 max-w-xl text-sm md:text-base">
                             Every year we travel to the United States to compete in the MATE ROV Competition,
@@ -153,14 +153,14 @@ export default function CompetitionTimeline() {
                     <div className="flex gap-2 flex-shrink-0">
                         <button
                             onClick={() => scroll(-1)}
-                            className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-sea-light/60 hover:border-cyan-400/60 hover:text-cyan-400"
+                            className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-sea-light/60 hover:border-sonar/60 hover:text-sonar"
                             aria-label="Scroll left"
                         >
                             ←
                         </button>
                         <button
                             onClick={() => scroll(1)}
-                            className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-sea-light/60 hover:border-cyan-400/60 hover:text-cyan-400"
+                            className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-sea-light/60 hover:border-sonar/60 hover:text-sonar"
                             aria-label="Scroll right"
                         >
                             →
@@ -169,7 +169,7 @@ export default function CompetitionTimeline() {
                 </div>
 
                 <div className="relative">
-                    <div className="absolute bottom-[calc(1rem+6px)] left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent pointer-events-none" />
+                    <div className="absolute bottom-[calc(1rem+6px)] left-0 right-0 h-px bg-gradient-to-r from-transparent via-sonar/30 to-transparent pointer-events-none" />
 
                     <div
                         ref={scrollRef}
@@ -182,7 +182,7 @@ export default function CompetitionTimeline() {
                     </div>
                 </div>
 
-                <div className="mt-8 text-xs text-sea-light/30 text-center tracking-widest uppercase">
+                <div className="mt-8 text-xs text-sea-light/60 text-center tracking-widest uppercase">
                     {competitions.length} competitions · {[...new Set(competitions.map(c => c.rov))].join(', ')}
                 </div>
             </div>

@@ -10,7 +10,7 @@ export default function ModelDetailPage({ prototype }) {
         <section className="min-h-screen bg-ocean-dark text-sea-light">
             <div className="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-10">
                 <div className="space-y-6">
-                <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-sea-light/70">
+                <div className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-sea-light/80">
                     Prototype
                 </div>
                 <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">
@@ -57,7 +57,7 @@ export default function ModelDetailPage({ prototype }) {
                 )}
                 </div>
 
-                <div className="relative rounded-[28px] bg-gradient-to-br from-[#0b2a38] to-[#0a1620] border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.35)] overflow-hidden">
+                <div className="relative rounded-[28px] bg-gradient-to-br from-viewer-a to-viewer-b border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.35)] overflow-hidden">
                 <div className="absolute top-4 right-4 flex gap-2 z-10">
                     <span className="px-3 py-1 text-xs uppercase tracking-widest bg-white/10 border border-white/20 rounded-full">
                     Interactive 3D

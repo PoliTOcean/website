@@ -41,7 +41,9 @@ export const prototypes = [
         summary: "Our new prototype we are currently working on.",
         description:
             "Started last year, this project aims to create an autonomous underwater vehicle for exploration and data acquisition. We are currently in the design phase and plan to build the first prototype next year.",
-        image: "/ROVs/AUV.png",
+        image: "/ROVs/AUV-render.png",
+        // The render is a wide object on a flat background: show it whole instead of cropping.
+        imageFit: "contain",
         modelUrl: null,
         specs: [
             { label: "Weight", value: "--" },

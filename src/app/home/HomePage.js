@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ContentCard from "./components/ContentCard";
 import SuggestionSection from "./components/SuggestionSection";
 import VideoSection from "./components/VideoSection";
@@ -18,14 +19,14 @@ export default function HomePage() {
       />
       
       <section className="w-full bg-bg-dark">
-        <img src="/HomeAssets/Interlude-Section.svg" alt="PoliTOcean logotype banner" className="w-full h-auto" />
+        <Image src="/HomeAssets/Interlude-Section.svg" alt="PoliTOcean logotype banner" width={1440} height={150} unoptimized className="w-full h-auto" />
       </section>
 
       <ContentCard
         title={
           <>
             PoliTOcean is pure{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sonar to-blue-deep">
               love
             </span>
             <br />

@@ -1,15 +1,16 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import teamData from '../data/teamOrganogram.json';
 import { totalDivisions, totalMembers } from '../data/teamStats';
+import { trackPointer } from '../../spotlight';
 
 const variants = {
-    default: 'bg-white/5 border border-white/10 rounded-lg p-3',
-    pm:      'bg-white/5 border border-white/10 rounded-lg p-3',
-    cto:     'bg-white/5 border border-white/10 rounded-lg p-3',
-    leader:  'bg-white/10 border border-cyan-400/30 rounded-xl p-4',
+    default: 'bg-white/5 border border-white/10 rounded-lg p-4',
+    pm:      'bg-white/5 border border-white/10 rounded-lg p-4',
+    cto:     'bg-white/5 border border-white/10 rounded-lg p-4',
+    leader:  'bg-white/10 border border-sonar/30 rounded-xl p-5',
 };
 
 function getInitials(name) {
@@ -20,10 +21,10 @@ function getInitials(name) {
         .toUpperCase();
 }
 
-function Avatar({ name, photo, size = 'sm' }) {
+function Avatar({ name, photo, compact = false }) {
     const [imgError, setImgError] = useState(false);
-    const sizeClass = size === 'lg' ? 'w-20 h-20 text-base' : 'w-10 h-10 md:w-12 md:h-12 text-xs';
-    const sizePx = size === 'lg' ? 80 : 48;
+    const sizeClass = compact ? 'w-20 h-20 md:w-24 md:h-24 text-lg' : 'w-16 h-16 md:w-20 md:h-20 text-base';
+    const sizePx = compact ? 96 : 80;
 
     if (photo && !imgError) {
         return (
@@ -32,7 +33,8 @@ function Avatar({ name, photo, size = 'sm' }) {
                     src={`/AboutUsAssets/organogramPhotos/${photo.replace('foto/', '')}`}
                     alt={name}
                     fill
-                    sizes={`${sizePx}px`}
+                    sizes={`${sizePx * 2}px`}
+                    quality={90}
                     className="rounded-full object-cover object-[center_20%] border border-white/20"
                     onError={() => setImgError(true)}
                 />
@@ -41,238 +43,203 @@ function Avatar({ name, photo, size = 'sm' }) {
     }
 
     return (
-        <div className={`flex-shrink-0 ${sizeClass} rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center font-bold text-white`}>
+        <div className={`flex-shrink-0 ${sizeClass} rounded-full bg-gradient-to-br from-sonar to-teal flex items-center justify-center font-bold text-abyss`}>
             {getInitials(name)}
         </div>
     );
 }
 
-function PersonCard({ role, name, linkedin, photo, variant = 'default' }) {
-    const [open, setOpen] = useState(false);
-    const timeoutRef = useRef(null);
-
-    // Hover (desktop pointers) with a small close delay so the cursor can
-    // travel onto the popup without it disappearing.
-    const handleMouseEnter = () => {
-        clearTimeout(timeoutRef.current);
-        setOpen(true);
-    };
-
-    const handleMouseLeave = () => {
-        timeoutRef.current = setTimeout(() => setOpen(false), 50);
-    };
-
-    // Tap toggle: on touch devices mouse events are unreliable (need a double
-    // tap), so toggle explicitly on click and let an outside click close it.
-    const handleClick = (e) => {
-        e.stopPropagation();
-        setOpen((v) => !v);
-    };
-
-    // Close the popup when tapping/clicking anywhere outside the card.
-    useEffect(() => {
-        if (!open) return;
-        const close = () => setOpen(false);
-        document.addEventListener('click', close);
-        return () => document.removeEventListener('click', close);
-    }, [open]);
-
+function PersonCard({ role, name, linkedin, photo, variant = 'default', compact = false }) {
     return (
         <div
-            className={`${variants[variant]} relative cursor-pointer`}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            onClick={handleClick}
+            className={`${variants[variant]} spotlight w-full transition-colors hover:border-sonar/40`}
+            onPointerMove={trackPointer}
         >
-            <div className="flex items-center gap-2">
-                <Avatar name={name} photo={photo} />
+            <div className="flex items-center gap-3">
+                <Avatar name={name} photo={photo} compact={compact} />
                 <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-widest text-sea-light/60 font-semibold">{role}</div>
-                    <div className="text-xs md:text-sm font-bold text-sea-light leading-tight break-words md:whitespace-normal truncate md:overflow-visible">{name}</div>
+                    <div className="text-[11px] uppercase tracking-widest text-sea-light/60 font-semibold">{role}</div>
+                    <div className="text-base md:text-lg font-bold text-sea-light leading-tight text-balance">{name}</div>
                 </div>
+                {linkedin && (
+                    <a
+                        href={linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${name} on LinkedIn`}
+                        className="relative z-10 ml-auto flex h-11 w-11 flex-shrink-0 items-center justify-center text-sea-light/60 hover:text-sonar transition"
+                    >
+                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                )}
             </div>
-
-            {open && (
-                <div
-                    className="absolute bottom-full left-0 mb-2 z-50 w-52 bg-[#0a1a24] border border-white/20 rounded-lg p-3 shadow-xl"
-                    onMouseEnter={handleMouseEnter}
-                    onMouseLeave={handleMouseLeave}
-                    onClick={(e) => e.stopPropagation()}
-                >
-                    <div className="flex items-center gap-3 mb-2">
-                        <Avatar name={name} photo={photo} size="lg" />
-                        <div>
-                            <div className="text-xs uppercase tracking-widest text-sea-light/50 mb-0.5">{role}</div>
-                            <div className="text-sm font-bold text-sea-light leading-tight">{name}</div>
-                        </div>
-                    </div>
-                    {linkedin ? (
-                        <a
-                            href={linkedin}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-xs text-cyan-400 hover:text-cyan-300 transition mt-1"
-                        >
-                            <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                            </svg>
-                            LinkedIn
-                        </a>
-                    ) : (
-                        <span className="text-xs text-sea-light/30 mt-1 block">No LinkedIn</span>
-                    )}
-                </div>
-            )}
         </div>
     );
 }
 
-function DivisionCard({ division, branchColor }) {
-    const [isExpanded, setIsExpanded] = useState(false);
+const normalize = (v) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
-    const colorMap = {
-        mate: 'border-l-amber-500',
-        rd: 'border-l-cyan-400',
-        cm: 'border-l-purple-400'
+// Every browsable section as groups of people, so tabs and search share one model.
+const sections = [
+    { id: 'management', label: 'Management', groups: [{ title: null, people: teamData.management.map((p) => ({ ...p, role: 'Management' })), variant: 'pm' }] },
+    { id: 'projects', label: 'Projects', groups: teamData.projects.map((pr) => ({ title: pr.name, people: pr.heads.map((p) => ({ ...p, role: `HoP · ${pr.name}` })), variant: 'cto' })) },
+    ...teamData.divisions.map((d) => ({
+        id: d.name,
+        label: d.name,
+        groups: [
+            { title: 'Head of Division', people: (d.hods || []).map((p) => ({ ...p, role: `HoD · ${p.area}` })), variant: 'leader' },
+            { title: 'Technical Officer', people: (d.tods || []).map((p) => ({ ...p, role: `ToD · ${p.area}` })), variant: 'pm' },
+            { title: 'Team Members', people: (d.members || []).map((p) => ({ ...p, role: 'Member' })), variant: 'default' },
+        ].filter((g) => g.people.length),
+    })),
+];
+
+const countOf = (sec) => sec.groups.reduce((n, g) => n + g.people.length, 0);
+
+// Flex rows centered: a short last row sits in the middle instead of leaving the right side empty.
+const gridClass = 'flex flex-wrap justify-center gap-3';
+const cellClass = 'flex w-full sm:w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-1.5rem)/3)] min-[1500px]:w-[calc((100%-2.25rem)/4)]';
+
+function Browser() {
+    const [active, setActive] = useState(sections[0].id);
+    const [query, setQuery] = useState('');
+    const [scope, setScope] = useState(null); // chip picked while searching
+
+    const q = normalize(query);
+
+    // One filter, two inputs: the text narrows people, the chips narrow sections.
+    // While searching, chips show how many people match in each section.
+    const matches = useMemo(() => {
+        // Searching: a person with two roles (e.g. Head of Project and Head of Division)
+        // shows once, in the first section, with the roles joined.
+        const seen = new Map();
+        const keep = (p) => {
+            if (!q) return [p];
+            const key = normalize(p.name);
+            const first = seen.get(key);
+            if (first) {
+                first.role += ` / ${p.role}`;
+                return [];
+            }
+            const copy = { ...p };
+            seen.set(key, copy);
+            return [copy];
+        };
+        return sections.map((sec) => ({
+            sec,
+            groups: sec.groups
+                .map((g) => ({ ...g, people: g.people.filter((p) => !q || normalize(p.name).includes(q)).flatMap(keep) }))
+                .filter((g) => g.people.length),
+        }));
+    }, [q]);
+    const countFor = (m) => m.groups.reduce((n, g) => n + g.people.length, 0);
+
+    const shown = q
+        ? matches.filter((m) => countFor(m) && (!scope || m.sec.id === scope))
+        : matches.filter((m) => m.sec.id === active);
+
+    const pick = (id) => {
+        if (q) setScope((cur) => (cur === id ? null : id));
+        else setActive(id);
     };
-
-    // Static classes so Tailwind's JIT can detect them (dynamic `grid-cols-${n}` is not compiled).
-    const columnsClassMap = {
-        1: 'grid-cols-1',
-        2: 'grid-cols-1 sm:grid-cols-2',
-        3: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
-    };
-
-    const divisionCount =
-        (division.hod ? 1 : 0) +
-        (division.tod ? 1 : 0) +
-        (division.members?.length || 0);
+    const selected = (id) => (q ? scope === id : active === id);
 
     return (
-        <div className={`border-l-4 ${colorMap[branchColor]} bg-white/5 border border-white/10 rounded-lg`}>
-            <button
-                onClick={() => setIsExpanded(!isExpanded)}
-                className="w-full px-4 py-3 flex items-center justify-between hover:bg-white/10 transition group rounded-lg"
-            >
-                <div className="text-left">
-                    <h4 className="font-bold text-sea-light">{division.name}</h4>
-                    <div className="text-xs text-sea-light/60">{divisionCount} members</div>
-                </div>
-                <div className={`text-sea-light/60 group-hover:text-sea-light transition transform ${isExpanded ? 'rotate-180' : ''}`}>
-                    ▼
-                </div>
-            </button>
-            {isExpanded && (
-                <div className="px-4 py-3 bg-black/20 border-t border-white/10 space-y-3">
-                    {division.hod && (
-                        <div>
-                            <div className="text-xs uppercase tracking-widest text-sea-light/70 mb-1 font-semibold">Head of Division</div>
-                            <PersonCard role="HoD" name={division.hod.name} linkedin={division.hod.linkedin} photo={division.hod.photo} variant="pm" />
-                        </div>
-                    )}
-
-                    {division.tod && (
-                        <div>
-                            <div className="text-xs uppercase tracking-widest text-sea-light/70 mb-1 font-semibold">Technical Officer</div>
-                            <PersonCard role="ToD" name={division.tod.name} linkedin={division.tod.linkedin} photo={division.tod.photo} variant="cto" />
-                        </div>
-                    )}
-
-                    {division.members && division.members.length > 0 && (
-                        <div>
-                            <div className="text-xs uppercase tracking-widest text-sea-light/70 mb-2 font-semibold">Team Members</div>
-                            <div className={`grid gap-2 ${columnsClassMap[division.membersColumns] ?? 'grid-cols-1 sm:grid-cols-2'}`}>
-                                {division.members.map((member, idx) => (
-                                    <PersonCard key={idx} role="Member" name={member.name} linkedin={member.linkedin} photo={member.photo} />
-                                ))}
-                            </div>
-                        </div>
-                    )}
-                </div>
-            )}
-        </div>
-    );
-}
-
-function BranchSection({ branch }) {
-    const colorMap = {
-        mate: 'from-amber-500/10 to-orange-500/10',
-        rd: 'from-cyan-400/10 to-blue-500/10',
-        cm: 'from-purple-400/10 to-pink-500/10'
-    };
-
-    return (
-        <div className={`bg-gradient-to-br ${colorMap[branch.color]} border border-white/10 rounded-xl p-6`}>
-            <div className="mb-6">
-                <h3 className="text-2xl font-bold text-sea-light mb-4">{branch.label}</h3>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                    {branch.pm && (
-                        <PersonCard role={branch.pm.role} name={branch.pm.name} linkedin={branch.pm.linkedin} photo={branch.pm.photo} variant="pm" />
-                    )}
-                    {branch.cto && (
-                        Array.isArray(branch.cto) ? (
-                            <div className="space-y-2">
-                                {branch.cto.map((cto, idx) => (
-                                    <PersonCard key={idx} role={cto.role} name={cto.name} linkedin={cto.linkedin} photo={cto.photo} variant="cto" />
-                                ))}
-                            </div>
-                        ) : (
-                            <PersonCard role={branch.cto.role} name={branch.cto.name} linkedin={branch.cto.linkedin} photo={branch.cto.photo} variant="cto" />
-                        )
-                    )}
-                </div>
-            </div>
-
+        <div className="space-y-6">
             <div className="space-y-3">
-                <h4 className="text-xs uppercase tracking-widest text-sea-light/70 font-semibold">{branch.divisions.length} Divisions</h4>
-                <div className="space-y-2">
-                    {branch.divisions.map((division) => (
-                        <DivisionCard key={division.name} division={division} branchColor={branch.color} />
-                    ))}
+                <label htmlFor="org-search" className="sr-only">Search a team member</label>
+                <input
+                    id="org-search"
+                    type="search"
+                    value={query}
+                    onChange={(e) => { setQuery(e.target.value); setScope(null); }}
+                    placeholder="Search a team member…"
+                    autoComplete="off"
+                    className="mx-auto block w-full max-w-xl min-h-11 rounded-full border border-white/20 bg-white/5 px-5 text-center text-base text-sea-light placeholder:text-sea-light/50 focus:border-sonar focus:outline-none"
+                />
+                <div className="flex flex-wrap justify-center gap-2">
+                    {matches.map((m) => {
+                        const n = countFor(m);
+                        const empty = q && n === 0;
+                        return (
+                            <button
+                                key={m.sec.id}
+                                type="button"
+                                disabled={empty}
+                                aria-pressed={selected(m.sec.id)}
+                                onClick={() => pick(m.sec.id)}
+                                className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors disabled:opacity-30 disabled:cursor-not-allowed ${
+                                    selected(m.sec.id)
+                                        ? 'bg-sonar text-abyss border-sonar'
+                                        : 'border-white/20 text-sea-light/80 hover:border-sonar/60 hover:text-sea-light'
+                                }`}
+                            >
+                                {m.sec.label} <span className="opacity-70 font-normal">· {q ? n : countOf(m.sec)}</span>
+                            </button>
+                        );
+                    })}
                 </div>
+            </div>
+
+            <div className="space-y-8" aria-live="polite">
+                {shown.length === 0 && (
+                    <p className="py-10 text-center text-sea-light/70">
+                        No one named “{query}”. Check the spelling or try just the surname.
+                    </p>
+                )}
+                {shown.map(({ sec, groups }) => (
+                    <div key={sec.id} className="space-y-6">
+                        {q && <h3 className="text-center text-sm font-bold uppercase tracking-widest text-sonar">{sec.label}</h3>}
+                        {groups.map((g) => (
+                            <div key={g.title || sec.id} className="space-y-2">
+                                {g.title && (q ? <h4 className="text-center text-xs uppercase tracking-widest text-sea-light/70 font-semibold">{g.title}</h4> : <h3 className="text-center text-xs uppercase tracking-widest text-sea-light/70 font-semibold">{g.title}</h3>)}
+                                <div className={gridClass}>
+                                    {g.people.map((p) => (
+                                        <div key={`${p.role}-${p.name}`} className={cellClass}>
+                                            <PersonCard compact role={p.role} name={p.name} linkedin={p.linkedin} photo={p.photo} variant={g.variant} />
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                ))}
             </div>
         </div>
     );
 }
 
 export default function Organogram() {
-    const orderedBranches = [
-        teamData.branches.find(b => b.id === 'mate'),
-        teamData.branches.find(b => b.id === 'cm'),
-        teamData.branches.find(b => b.id === 'rd'),
-    ].filter(Boolean);
-
+    const { leader, board } = teamData;
     return (
         <div className="w-full space-y-8">
-            <div className="flex justify-center">
-                <div className="w-full max-w-xs">
-                    <div className="flex justify-center mb-4">
-                        <PersonCard
-                            role={teamData.leader.role}
-                            name={teamData.leader.name}
-                            linkedin={teamData.leader.linkedin}
-                            photo={teamData.leader.photo}
-                            variant="leader"
-                        />
-                    </div>
-                    <div className="h-12 flex justify-center">
-                        <div className="w-0.5 bg-gradient-to-b from-cyan-400 to-transparent" />
-                    </div>
+            <div className="space-y-4">
+                <h3 className="text-xs uppercase tracking-widest text-sea-light/70 font-semibold text-center">Board · Team Leader, CTO &amp; PM</h3>
+                <div className="mx-auto max-w-sm">
+                    <PersonCard compact role={leader.role} name={leader.name} linkedin={leader.linkedin} photo={leader.photo} variant="leader" />
+                </div>
+                <div className="mx-auto h-6 w-px bg-gradient-to-b from-sonar to-transparent" aria-hidden />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {board.map((area) => (
+                        <div key={area.id} className="rounded-xl border border-white/10 bg-white/5 p-4 space-y-3">
+                            <h3 className="text-center text-sm font-bold uppercase tracking-widest text-sonar">{area.label}</h3>
+                            <div className="grid gap-2">
+                                {[area.pm, area.cto].filter(Boolean).map((p) => (
+                                    <PersonCard key={p.name} compact role={p.role} name={p.name} linkedin={p.linkedin} photo={p.photo} variant="pm" />
+                                ))}
+                            </div>
+                        </div>
+                    ))}
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {orderedBranches.map((branch) => (
-                    <BranchSection key={branch.id} branch={branch} />
-                ))}
-            </div>
+            <Browser />
 
-            <div className="bg-white/5 border border-white/10 rounded-lg p-4 text-center">
-                <div className="text-sm text-sea-light/70">
-                    <span className="font-bold text-sea-light">{totalMembers} people</span> · <span className="font-bold text-sea-light">{totalDivisions}</span> divisions
-                </div>
-            </div>
+            <p className="text-center text-sm text-sea-light/70">
+                <span className="font-bold text-sea-light">{totalMembers} people</span> · <span className="font-bold text-sea-light">{totalDivisions}</span> divisions
+            </p>
         </div>
     );
 }
