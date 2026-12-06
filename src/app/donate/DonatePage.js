@@ -5,7 +5,7 @@ import OfficialPlatform from "./components/OfficialPlatform";
 
 export default function DonatePage() {
     return (
-        <main className="bg-sea-light text-ocean-dark">
+        <div className="bg-sea-light text-ocean-dark">
             <DonateHero />
 
             <WhereItGoes />
@@ -13,6 +13,6 @@ export default function DonatePage() {
             <SuggestedAmounts />
 
             <OfficialPlatform />
-        </main>
+        </div>
     );
 }

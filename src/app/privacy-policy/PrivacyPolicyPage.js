@@ -8,9 +8,9 @@ export default function PrivacyPolicyPage() {
     const c = privacyContent[lang];
 
     return (
-        <main className="bg-sea-light text-ocean-dark">
+        <div className="bg-sea-light text-ocean-dark">
             {/* Hero */}
-            <section className="relative overflow-hidden bg-gradient-to-b from-[#28B5E5] via-[#1294C6] to-[#0A6F9D] py-20 border-t border-white/25">
+            <section className="relative overflow-hidden bg-gradient-to-b from-blue-deep via-sky-deep to-sky-darker py-20 border-t border-white/25">
                 <div className="absolute inset-0 bubbles-layer" />
                 <div className="absolute inset-0 bubbles-layer bubbles-layer-mid" />
                 <div className="absolute inset-0 bubbles-layer bubbles-layer-far" />
@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
                                 type="button"
                                 onClick={() => setLang(o.id)}
                                 aria-pressed={lang === o.id}
-                                className={`px-5 py-1.5 rounded-full text-sm font-bold transition-colors ${
+                                className={`min-h-11 px-5 rounded-full text-sm font-bold transition-colors ${
                                     lang === o.id
                                         ? "bg-sea-light text-ocean-dark"
                                         : "text-sea-light hover:text-white"
@@ -45,7 +45,7 @@ export default function PrivacyPolicyPage() {
             {/* Body */}
             <section className="py-16">
                 <div className="mx-auto max-w-4xl px-6">
-                    <p className="text-sm text-ocean-dark/60">{c.lastUpdated}</p>
+                    <p className="text-sm text-ocean-dark/80">{c.lastUpdated}</p>
 
                     <div className="mt-8 flex flex-col gap-10">
                         {c.sections.map((s, i) => (
@@ -68,6 +68,6 @@ export default function PrivacyPolicyPage() {
                     </div>
                 </div>
             </section>
-        </main>
+        </div>
     );
 }

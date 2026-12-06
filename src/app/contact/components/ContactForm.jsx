@@ -1,10 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function ContactForm() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitMessage, setSubmitMessage] = useState('');
+    const messageRef = useRef(null);
+
+    // Move focus to the outcome so keyboard and screen reader users notice it.
+    useEffect(() => {
+        if (submitMessage) messageRef.current?.focus();
+    }, [submitMessage]);
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -57,7 +63,7 @@ export default function ContactForm() {
 
                 <label className="flex items-center gap-3 cursor-pointer group">
                     <input type="checkbox" name="is_company" className="w-4 h-4 accent-ocean-dark rounded" />
-                    <span className="text-sm text-ocean-dark/60 group-hover:text-ocean-dark transition-colors">
+                    <span className="text-sm text-ocean-dark/80 group-hover:text-ocean-dark transition-colors">
                         I&apos;m a Company, Public Entity or Institution
                     </span>
                 </label>
@@ -66,27 +72,27 @@ export default function ContactForm() {
 
                 <label className="flex items-center gap-3 cursor-pointer group">
                     <input type="checkbox" name="privacy" className="w-4 h-4 accent-ocean-dark rounded" required />
-                    <span className="text-sm text-ocean-dark/60 transition-colors">
+                    <span className="text-sm text-ocean-dark/80 transition-colors">
                         I agree to the processing of my personal data in accordance with the{' '}
-                        <a href="/privacy-policy" className="text-night hover:text-teal/60 transition-colors">
+                        <a href="/privacy-policy" className="text-night underline underline-offset-2 hover:text-blue-deep transition-colors">
                             Privacy Policy
                         </a>
                         .
                     </span>
                 </label>
 
-                <button type="submit" disabled={isSubmitting} className="mt-2 w-full backdrop-blur-sm bg-blue-deep/70 border border-white/20 disabled:opacity-50 text-white font-bold text-base py-3.5 rounded-full transition-colors duration-200 hover:bg-blue-deep" >
+                <button type="submit" disabled={isSubmitting} className="mt-2 w-full backdrop-blur-sm bg-blue-deep border border-white/20 disabled:opacity-50 text-white font-bold text-base min-h-12 py-3.5 rounded-full transition-colors duration-200 hover:bg-ocean-dark" >
                     {isSubmitting ? 'Sending...' : 'Send Request'}
                 </button>
 
-                {submitMessage && <p className="text-cyan-400 text-sm text-center">{submitMessage}</p>}
+                {submitMessage && <p ref={messageRef} tabIndex={-1} role="alert" className="text-ocean-dark text-sm text-center font-semibold">{submitMessage}</p>}
             </form>
         </div>
     );
 }
 
 function FormField({ id, label, type = "text", ...props }) {
-    const inputClasses = "w-full bg-transparent border border-ocean-dark/60 rounded-xl px-4 py-3 text-ocean-dark placeholder-ocean-dark/60 focus:outline-none focus:border-cyan-400 transition-colors";
+    const inputClasses = "w-full bg-transparent border border-ocean-dark/60 rounded-xl px-4 py-3 text-ocean-dark placeholder-ocean-dark/60 focus:border-blue-deep transition-colors";
 
     return (
         <div className="flex flex-col gap-1.5">
