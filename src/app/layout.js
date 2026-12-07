@@ -10,14 +10,12 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://politocean.polito.i
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'PoliTOcean',
+  title: 'PoliTOcean | Underwater ROV Team – Politecnico di Torino',
   description: 'Underwater ROV student team – Politecnico di Torino',
   openGraph: {
-    title: 'PoliTOcean',
-    description: 'Underwater ROV student team – Politecnico di Torino',
     siteName: 'PoliTOcean',
     type: 'website',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'PoliTOcean logo' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'PoliTOcean: underwater robots, built by students. Discover our ROVs' }],
   },
   twitter: { card: 'summary_large_image' },
   icons: {
