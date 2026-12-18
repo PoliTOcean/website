@@ -73,7 +73,7 @@ export default function ContactForm() {
                 <label className="flex items-center gap-3 cursor-pointer group">
                     <input type="checkbox" name="privacy" className="w-4 h-4 accent-ocean-dark rounded" required />
                     <span className="text-sm text-ocean-dark/80 transition-colors">
-                        I agree to the processing of my personal data in accordance with the{' '}
+                        I have read the{' '}
                         <a href="/privacy-policy" className="text-night underline underline-offset-2 hover:text-blue-deep transition-colors">
                             Privacy Policy
                         </a>
