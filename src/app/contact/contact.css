@@ -1,0 +1,26 @@
+.c-write { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px 6vw; align-items: start; padding: 5svh var(--pad) 8vw; }
+.c-write h1 { font-size: clamp(48px, 7vw, 128px); line-height: .98; letter-spacing: -.04em; margin-bottom: 28px; }
+.c-write > div p { font-size: clamp(18px, 1.35vw, 25px); max-width: 34ch; margin-bottom: 14px; text-wrap: pretty; }
+.contact main p a, .c-tick a { display: inline; text-decoration: underline; text-underline-offset: 4px; }
+
+.c-letter { background: #e1ecec; color: #07222e; border-radius: 6px; padding: clamp(22px, 3vw, 52px); display: grid; gap: 22px; }
+.c-letter label { display: grid; gap: 8px; font-weight: 700; }
+.c-letter :is(input:not([type=checkbox]), textarea) { font: 400 18px/1.45 Aileron, sans-serif; color: inherit; background: #fff; border: 1px solid #4f6d78; border-radius: 8px; padding: 12px 14px; width: 100%; min-height: 52px; caret-color: #035d6c; }
+.c-letter textarea { resize: vertical; }
+.c-letter :is(input, textarea):focus-visible { outline: 3px solid #035d6c; outline-offset: 2px; }
+.c-letter .c-tick { grid-template-columns: 24px 1fr; gap: 12px; align-items: center; min-height: 44px; font-weight: 400; margin-block: -6px; cursor: pointer; }
+.c-tick input { width: 22px; height: 22px; margin: 0; accent-color: #035d6c; }
+.c-letter .w-button { justify-self: start; margin-top: 6px; }
+.c-letter [role=status] { font-weight: 700; outline-offset: 6px; }
+
+.c-find { background: #0b3a48; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 48px 6vw; padding: 6vw var(--pad); }
+.c-find h2 { font-size: clamp(36px, 4.6vw, 84px); line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+.c-find address { font-style: normal; font-size: clamp(18px, 1.35vw, 25px); margin: 24px 0; }
+.c-find a { display: flex; width: fit-content; font-size: 18px; text-decoration: underline; text-underline-offset: 5px; }
+.c-find img { height: auto; border-radius: 6px; }
+
+@media (max-width: 760px) {
+  .c-write { grid-template-columns: 1fr; padding-top: 2svh; gap: 32px; }
+  .c-letter { margin-inline: calc(var(--pad) * -.5); }
+  .c-find { grid-template-columns: 1fr; padding-block: 64px; }
+}
