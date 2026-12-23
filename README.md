@@ -124,13 +124,13 @@ poi ritagliale e salvale come `next-board-power.webp` e `next-board-powerback.we
 
 `src/app/contact` invia a Web3Forms. Serve `NEXT_PUBLIC_WEB3FORMS_KEY` al momento della build. Se manca, o se l’invio fallisce, il testo resta nel modulo e compare l’indirizzo email.
 
-## Team, la rotta e l’equipaggio
+## Team, l’equipaggio e la rotta
 
 - **Timeline.** L’anno ruota con lo scroll e resta fermo quando la foto è al centro. La linea è in scala, quindi si vede il salto dal 2019 al 2022. Gli anni sono collegamenti alle singole edizioni. I dati arrivano da `src/app/data/competitions.js`. Le sette foto sono state ingrandite con Canva (file `-hd.webp`, lato lungo 2800 px). Sugli schermi touch ogni swipe si ferma su un’edizione.
 - **Foto del team.** `public/AboutUsAssets/team/` contiene `IMG_8402` in AVIF a cinque larghezze, codificata in anticipo dallo scatto originale. Il browser scarica solo la misura adatta allo schermo.
 - **Prove in acqua.** In ordine di data: Orfù, Po, Avigliana, Liguria, Avigliana. I dati sono in `src/app/team/waters.js`. La foto del mare è un fotogramma della telecamera di Nereo. In verticale i pannelli restano fermi e seguono il dito: ogni pixel di scroll chiude un po’ il pannello aperto e apre il successivo. La velocità dipende dall’altezza di `.stack` in `about.css`.
 - **Eventi.** A&T, Biennale Tecnologia e visita al MDM Lab dell’Università di Firenze, in ordine di data, in `src/app/team/Ashore.jsx`.
-- **Organigramma.** Team Leader, reparti MATE e R&D, poi le divisioni da aprire. Ritratti per i responsabili, nomi per gli altri membri. La ricerca ignora gli accenti e apre le divisioni con un risultato. I dati arrivano da `teamOrganogram.json`.
+- **Organigramma.** Subito dopo la foto del team. Team Leader, reparti MATE e R&D, poi le divisioni da aprire. Ritratti per i responsabili, nomi per gli altri membri. La ricerca ignora gli accenti e apre le divisioni con un risultato. I dati arrivano da `teamOrganogram.json`.
 
 ## Deploy
 
