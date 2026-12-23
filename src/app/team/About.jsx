@@ -27,10 +27,10 @@ export default function About() {
             width={5952} height={3348} fetchPriority="high" style={{ background: `center / cover url(${blur})` }} />
         </picture>
       </section>
+      <Crew />
       <Voyage />
       <Waters />
       <Ashore />
-      <Crew />
       <section className="join">
         <h2>Work with us.</h2>
         <div>
