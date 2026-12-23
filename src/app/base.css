@@ -1,0 +1,67 @@
+@font-face { font-family: Aileron; src: url(/Fonts/Aileron-Regular.otf); font-display: swap; }
+@font-face { font-family: Aileron; src: url(/Fonts/Aileron-Bold.otf); font-weight: 700; font-display: swap; }
+
+* { box-sizing: border-box; }
+:root { --pad: clamp(24px, 5vw, 100px); --ease: cubic-bezier(.2,.8,.2,1); }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+dialog { overscroll-behavior: contain; }
+body, h1, h2, p, dl, dd { margin: 0; }
+body { font: 16px/1.45 Aileron, sans-serif; color: #141a1e; }
+h1, h2 { font-size: 1em; line-height: 1; letter-spacing: -.04em; }
+a, button { display: inline-flex; gap: .55em; align-items: center; color: inherit; font: inherit; }
+a { text-decoration: none; }
+button { padding: 0; border: 0; background: none; cursor: pointer; transition: transform .18s var(--ease), color .2s, background-color .2s; }
+button:active { transform: scale(.975); }
+:is(button,a,canvas,video):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+main:focus { outline: none; }
+a svg, button svg { flex: none; transition: translate .25s var(--ease), transform .25s var(--ease); }
+img { display: block; max-width: 100%; }
+::selection { color: white; background: #035d6c; }
+.skip { position: fixed; z-index: 20; left: 1em; top: -100px; color: white; background: #111; padding: 0 1em; }
+.skip:focus { top: 1em; }
+:has(> body dialog[open]) { overflow: hidden; }
+
+header { display: flex; padding: 0 var(--pad); align-items: center; height: 100px; gap: 3vw; position: relative; z-index: 2; }
+.brand { margin-left: -6px; }
+.brand svg { width: 174px; height: auto; }
+.brand path { fill: currentColor; }
+i::before, i::after { content: ""; height: 1.5px; background: currentColor; }
+dialog { border: 0; padding: 0; background: #09171b; color: white; max-height: 100dvh; }
+dialog::backdrop { background: rgb(0 11 15 / .7); }
+.actions { display: flex; align-items: center; gap: 2em; }
+.team { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; padding: 10vw var(--pad) max(115px, 10vw); gap: 7vw; }
+.team img { width: 100%; height: auto; }
+.team h2 { font-size: clamp(46px,5vw,100px); }
+.team p { font-size: clamp(17px,1.35vw,22px); max-width: 37ch; margin: 26px 0 34px; }
+.team a { border-bottom: 1px solid currentColor; display: flex; justify-content: space-between; min-height: 58px; }
+
+@media (hover:hover) and (pointer:fine) {
+  a:not(.brand):hover > svg, .actions button:hover svg { translate: 3px 0; }
+  a:not(.brand):hover { text-decoration: underline; text-underline-offset: .25em; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  dialog[open] { animation: rise .25s var(--ease); }
+  @keyframes rise { from { opacity: .3; transform: translateY(16px); } }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+}
+
+@media (max-width: 1040px) {
+  header { height: 82px; }
+  .team { grid-template-columns: 1fr 1fr; gap: 4vw; }
+}
+@media (max-width: 760px) {
+  header { height: 74px; }
+  .brand svg { width: 146px; }
+  .actions { gap: 20px; font-size: 15px; flex-wrap: wrap; }
+  .team { gap: 36px; grid-template-columns: 1fr; padding-top: 60px; }
+}
+@media (max-width: 375px) {
+  :root { --pad: 16px; }
+  .actions { gap: 12px; font-size: 14px; }
+  .actions svg { width: 24px; }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  header { height: 58px; }
+}

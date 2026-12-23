@@ -40,5 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# copia della build precedente sul server
+/.next-old/
+
 # modelli CAD originali non compressi
 /*.glb
+/public/models/EVA_montato.glb
