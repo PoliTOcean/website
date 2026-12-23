@@ -21,9 +21,13 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
+            set -e
             cd /var/www/politocean.polito.it
             git fetch origin
             git reset --hard origin/master
             npm install
-            npm run build
+            # Se la build fallisce, torna quella precedente e il sito resta online.
+            rm -rf .next-old
+            if [ -d .next ]; then cp -a .next .next-old; fi
+            npm run build || { rm -rf .next; mv .next-old .next; exit 1; }
             pm2 reload politocean-web
