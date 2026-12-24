@@ -15,7 +15,8 @@ html:has(.flow) { background: #020c17; }
 body:has(> .flow) { background: none; }
 
 /* Bar */
-.flow > .w-bar { --bar: 84px; position: sticky; top: 0; z-index: 6; height: var(--bar); justify-content: space-between; color: #f9fcff; pointer-events: none; transition: translate .4s var(--ease), color .25s; }
+.flow { --bar: 84px; }
+.flow > .w-bar { position: sticky; top: 0; z-index: 6; height: var(--bar); justify-content: space-between; color: #f9fcff; pointer-events: none; transition: translate .4s var(--ease), color .25s; }
 .w-bar > * { pointer-events: auto; }
 .w-bar .brand { min-height: 54px; margin-left: -14px; padding: 0 20px 0 14px; border-radius: 27px; transition: background-color .3s; }
 .w-bar[data-solid] .brand { background: #06303f; }
@@ -40,11 +41,12 @@ html:not([data-pinned]) .w-up[data-on] { opacity: 1; visibility: visible; transl
 .w-close { align-self: flex-end; min-height: 48px; font-weight: 700; }
 .w-menu > div { position: relative; margin: auto 0; display: flex; align-items: flex-start; }
 .w-menu nav { position: relative; display: grid; justify-items: start; width: 100%; }
-.w-menu nav a { font-size: clamp(38px, min(7vw, 10svh), 88px); font-weight: 700; line-height: 1.2; letter-spacing: -.035em; text-decoration: none; color: #a9cdd6; transition: color .5s; }
+.w-menu nav a { font-size: clamp(38px, min(10vw, 10svh), 88px); font-weight: 700; line-height: 1.2; letter-spacing: -.035em; text-decoration: none; color: #a9cdd6; transition: color .2s; }
 .w-menu nav a:is([data-lit], :hover) { text-decoration: none; }
 .w-menu nav a[data-lit] { color: #fcffe9; }
-.w-cable { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: #f0c53a; stroke-width: 3; stroke-linecap: round; }
-/* The idle drift runs on the compositor. Springs and the cable only redraw while Nereo swims. */
+/* Its lower end is the origin, where Nereo hangs. */
+.w-cable { position: absolute; top: -1000px; left: -1.5px; width: 3px; height: 1000px; transform-origin: 50% 100%; background: #f0c53a; will-change: transform; }
+/* The idle drift runs on the compositor. */
 .w-bob { position: absolute; inset: 0; pointer-events: none; will-change: transform; animation: w-bob 2.8s ease-in-out infinite alternate; }
 @keyframes w-bob { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
 .w-bob .w-dive { will-change: transform; }
@@ -53,7 +55,7 @@ html:not([data-pinned]) .w-up[data-on] { opacity: 1; visibility: visible; transl
 .w-menu[open] { visibility: visible; }
 .w-dive { position: absolute; top: 0; left: 0; width: 210px; pointer-events: none; transform-origin: 52% 21%; }
 .w-dive img { position: relative; width: 100%; height: auto; }
-.w-dive i { position: absolute; top: 50%; right: 70%; width: 620px; height: 230px; translate: 0 -50%; background: linear-gradient(270deg, #fbffd8b3, #fbffd838 45%, #fbffd800); clip-path: polygon(100% 46%, 100% 54%, 0 100%, 0 0); }
+.w-dive i { position: absolute; top: 50%; right: 70%; width: 760px; height: 260px; translate: 0 -50%; background: linear-gradient(270deg, #fbffd8b3, #fbffd840 50%, #fbffd800); clip-path: polygon(100% 46%, 100% 54%, 0 100%, 0 0); }
 .w-dive i::before, .w-dive i::after { content: none; }
 .w-menu > .w-liquid { align-self: flex-start; flex: none; }
 
@@ -117,22 +119,30 @@ html:not([data-pinned]) .w-up[data-on] { opacity: 1; visibility: visible; transl
 @keyframes w-swing { from { transform: rotate(4deg); } to { transform: rotate(-4deg); } }
 @keyframes w-search { from { transform: rotate(-9deg); } to { transform: rotate(8deg); } }
 @media (max-width: 760px) {
-  .flow > .w-bar { --bar: 68px; }
+  .flow { --bar: 68px; }
   .w-links { grid-template-columns: 1fr 1fr; }
   .w-links > div { grid-column: 1 / -1; }
   .w-close { align-self: flex-start; }
   .w-lost { align-content: end; }
   .w-hang { width: 52vw; right: 4vw; height: 24svh; }
-  .w-dive { width: 120px; }
+  .w-dive { width: min(120px, 30vw); }
   .w-dive i { width: 300px; height: 130px; }
   .w-menu nav a { font-size: min(11vw, 8svh); line-height: 1.45; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
-  .flow > .w-bar { --bar: 54px; }
+  .flow { --bar: 54px; }
   .w-bar :is(.brand, .w-open.w-open) { min-height: 44px; }
   .stage .actions { font-size: 15px; }
   .actions .w-button.w-button { min-height: 44px; padding: 0 22px; font-size: 16px; }
   .w-hang { height: 44svh; }
+  /* The names take the whole height. Close and Apply move to the free side. */
+  .w-menu { padding-block: 12px; }
+  .w-menu nav a { font-size: clamp(32px, 11svh, 44px); line-height: 1.2; }
+  .w-menu > :is(.w-close, .w-liquid) { position: absolute; right: max(var(--pad), env(safe-area-inset-right)); }
+  .w-close { top: 12px; }
+  .w-menu > .w-liquid { bottom: 16px; }
+  .w-dive { width: 88px; }
+  .w-dive i { width: 300px; height: 76px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .w-menu[open] { animation: none; }

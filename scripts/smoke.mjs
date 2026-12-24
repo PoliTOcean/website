@@ -37,6 +37,8 @@ try {
   assert.equal(await page.locator("dialog[open] h2").innerText(), "Gripper");
   await press("Escape");
   assert.equal(await page.locator(".boards-list button").count(), 2);
+  assert.equal(await page.locator('main a[href="/drive"]').count(), 1);
+  assert.match(await (await page.request.get(url + "drive")).text(), /property="og:image" content="[^"]*\/drive\/opengraph-image/);
   await page.locator(".board img[alt='Flight controller, Nereo']").evaluate(image => image.decode());
   await tap("Power board for Our next ROV");
   await tap("See the back");
@@ -129,6 +131,21 @@ try {
     await page.goto(url + from);
     assert.equal(page.url(), url + to);
   }
+  await page.goto(url + "drive");
+  await tap("Dive");
+  await page.locator('.d-sea[data-mode="dive"]').waitFor();
+  assert.equal(await page.locator(":focus").getAttribute("aria-label"), "Nereo’s controls");
+  const stick = await page.getByRole("group", { name: "Right stick: depth and turn" }).locator(".d-pad").boundingBox();
+  await page.mouse.move(stick.x + stick.width / 2, stick.y + stick.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(stick.x + stick.width / 2, stick.y + stick.height);
+  await page.waitForFunction(() => Number(document.querySelector(".d-deep").textContent) > 1.6);
+  await page.mouse.up();
+  await tap("Outside view");
+  await page.getByRole("button", { name: "Nereo’s camera" }).waitFor();
+  await press("Escape");
+  await page.locator('.d-sea[data-mode="idle"]').waitFor();
+  assert.equal(await page.locator(":focus > span").first().innerText(), "Dive");
   await page.goto(url + "team");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const menu = page.getByRole("dialog", { name: "Navigation" });
@@ -165,13 +182,13 @@ try {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const route of ["team", "", "join", "support", "contact", "privacy", "nowhere"]) {
+    for (const route of ["team", "", "drive", "join", "support", "contact", "privacy", "nowhere"]) {
       await page.goto(url + route);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, "/" + route + " " + width);
     }
   }
   assert.deepEqual(errors, []);
-  console.log("Home, Team, Join, Support, Contact, menu, tide, privacy, 404 OK");
+  console.log("Home, Drive, Team, Join, Support, Contact, menu, tide, privacy, 404 OK");
 } finally {
   await browser.close();
 }

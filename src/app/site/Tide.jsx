@@ -24,7 +24,7 @@ export default function Tide() {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return router.push(to);
       busy.current = true;
       router.prefetch(to);
-      setTrip({ to, from, rov: url.pathname === "/" });
+      setTrip({ to, from, rov: ["/", "/drive"].includes(url.pathname) });
     };
     document.addEventListener("click", click);
     return () => document.removeEventListener("click", click);
