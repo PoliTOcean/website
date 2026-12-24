@@ -140,6 +140,14 @@
 .browse { display: flex; gap: 20px; align-items: center; font-variant-numeric: tabular-nums; }
 .browse button { width: 46px; height: 46px; justify-content: center; border: 1px solid; border-radius: 50%; }
 .flow .team { padding-block: 6vw calc(5vw + 30px); }
+/* The site's own words over the simulator's sea. */
+.plunge { position: relative; isolation: isolate; overflow: clip; height: min(100svh, 72vw); min-height: 460px; padding: 0 var(--pad) max(7vw, 48px); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; background: #0b7373; }
+.plunge > div { position: absolute; z-index: -2; inset: 0 0 auto; height: 120%; will-change: transform; }
+.plunge > div img { object-fit: cover; object-position: 66% 50%; }
+.plunge::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(75deg, #02212be0, #02212b99 32%, #02212b00 62%); }
+.plunge h2 { font-size: clamp(48px, 7.4vw, 132px); line-height: .95; }
+.plunge p { margin: 20px 0 30px; max-width: 34ch; font-size: clamp(18px, 1.45vw, 26px); text-wrap: pretty; }
+.plunge .w-tow.w-tow { background: var(--mint); color: var(--ink); }
 .boards { display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.35fr); gap: 3vw 5vw; padding: 7vw var(--pad); background: #0b3a48; }
 .boards h2 { font-size: clamp(40px, 5vw, 92px); text-wrap: balance; align-self: end; }
 .board { grid-area: 1 / 2 / 3; display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; align-items: start; }
@@ -201,6 +209,12 @@
   .pointers button, .pointers button.right { left: var(--ax); right: auto; top: var(--ay); translate: -50% -50%; width: 44px; height: 44px; min-height: 44px; justify-content: center; }
 }
 @media (max-width: 760px) and (orientation: portrait) {
+  .plunge { height: min(100svh, 760px); }
+  /* Nereo hangs in the upper half, and the solid end of the shade hides where the picture stops. */
+  .plunge > div { top: -13%; height: 112%; }
+  .plunge > div img { object-position: 72% 50%; }
+  .plunge::before { background: linear-gradient(0deg, #02212b 22%, #02212bcc 40%, #02212b00 62%); }
+  .plunge p { margin: 14px 0 22px; }
   .stage { min-height: 0; }
   .ocean-floor { object-position: 72% top; }
   .stage::before { background: linear-gradient(0deg,#020c17,transparent 38%,#000b1580 78%,#000610af); }
@@ -249,6 +263,9 @@
   .invitation > div { padding-left: 1vw; }
   .invitation .actions { gap: 12px; }
   .names[data-start] { visibility: hidden; }
+  .plunge { height: 100svh; min-height: 270px; padding-bottom: 24px; }
+  .plunge h2 { font-size: 44px; }
+  .plunge p { margin: 8px 0 14px; max-width: 35ch; font-size: 17px; }
   .names span { font-size: 18px; }
   .footing nav { max-width: 340px; margin: auto; }
   .invitation p { font-size: 14px; margin: 0 0 6px; }

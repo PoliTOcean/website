@@ -11,6 +11,7 @@ import Film from "./Film";
 import { openAt, sequence } from "./sequence";
 import { vehicles } from "./vehicles";
 import Boards from "./Boards";
+import Plunge from "./Plunge";
 import anchors from "./anchors.json";
 import water from "./water.webp";
 
@@ -211,6 +212,7 @@ export default function Flow() {
           </div>
         </div>
       </section>
+      <Plunge />
       <Boards />
       <Team />
     </main>

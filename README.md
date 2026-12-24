@@ -35,7 +35,7 @@ Il sito è su [http://localhost:3000](http://localhost:3000). Il modulo dei cont
 | `npm run build` | Build di produzione |
 | `npm run start` | Avvia la build |
 | `npm run lint` | ESLint |
-| `npm test` | Prova tutte le pagine in Chromium, con il server già avviato. La prima volta serve `npx playwright install chromium` |
+| `npm test` | Controlla la fisica dell’immersione, poi prova tutte le pagine in Chromium, con il server già avviato. La prima volta serve `npx playwright install chromium` |
 
 Next.js in sviluppo accetta solo gli host elencati in `allowedDevOrigins`, dentro `next.config.mjs`. I nomi dei file in `public/` distinguono maiuscole e minuscole.
 
@@ -44,11 +44,12 @@ Next.js in sviluppo accetta solo gli host elencati in `allowedDevOrigins`, dentr
 | Percorso | Contenuto |
 |---|---|
 | `src/app/home` | Home: Nereo ed EVA, esploso, disegno, schede, video |
+| `src/app/drive` | Simulatore di guida di Nereo |
 | `src/app/team`, `join`, `support`, `contact`, `privacy` | Le altre pagine |
 | `src/app/site` | Barra, menu, footer, pulsanti, cambio pagina |
 | `src/app/data` | Organigramma e gare |
 | `src/app/base.css` | Font e regole comuni |
-| `scripts` | Immagini dei robot, scheda di potenza, test |
+| `scripts` | Immagini dei robot, modello leggero, scheda di potenza, test |
 
 Gli indirizzi del vecchio sito rimandano alle pagine nuove da `next.config.mjs`. Le schede dei veicoli (`/prototypes/...`) portano per ora alla home.
 
@@ -108,11 +109,38 @@ poi ritagliale e salvale come `next-board-power.webp` e `next-board-powerback.we
 `src/app/site` contiene le parti comuni a tutte le pagine.
 
 - **Barra.** Trasparente sull’apertura, si riempie d’acqua scorrendo, esce verso il basso e torna risalendo. Durante la timeline resta nascosta. Dopo l’apertura compare anche il pulsante per tornare in cima.
-- **Menu.** Nereo scende con il cavo e illumina la voce indicata. Le voci sono in `places`, dentro `Shell.jsx`. Il movimento a riposo è un’animazione CSS sul compositor e la pagina sotto il menu non viene disegnata. L’icona di Nereo nel menu, nei pulsanti e nella 404 è `src/app/site/nereo.webp`.
+- **Menu.** Nereo scende con il cavo e illumina la voce indicata. Le voci sono in `places`, dentro `Shell.jsx`. Il cavo è una striscia dritta spostata con `transform`: una curva SVG fa perdere fotogrammi a Firefox. Il movimento a riposo è un’animazione CSS sul compositor e la pagina sotto il menu non viene disegnata. L’icona di Nereo nel menu, nei pulsanti e nella 404 è `src/app/site/nereo.webp`.
 - **Pulsanti.** `Liquid` è il pulsante principale. `Tow` mostra Nereo e serve solo per i veicoli. La superficie dell’acqua deriva da Liquid Gauge di Kokonut UI (MIT).
 - **Cambio pagina.** `Tide.jsx` copre lo schermo, attende la pagina nuova e poi si ritira. Verso i veicoli passa anche Nereo. Con `prefers-reduced-motion` il cambio è immediato. Il tasto Indietro non ha animazione.
 - **Privacy.** Il testo inglese e italiano arriva da `src/app/privacy/content.js`.
 - **Indirizzi.** `/about` e `/about-us` portano a `/team`, `/privacy-policy` a `/privacy`, `/donate` e `/sponsors` a `/support`.
+
+## Drive Nereo, il simulatore
+
+`/drive` fa pilotare Nereo in una prateria di posidonia: tre oggetti da trovare e inquadrare, circa due minuti. Le foto scattate finiscono nel diario finale.
+
+| Comando | Telefono | Tastiera | Gamepad |
+|---|---|---|---|
+| Avanti, indietro, laterale | Stick sinistro | `W` `S` `A` `D` | Stick sinistro |
+| Profondità, rotazione | Stick destro | Frecce | Stick destro |
+| Vista esterna | Pulsante | `C` | |
+| Fine immersione | Pulsante | `Esc` | |
+
+Sul telefono in verticale la pagina iniziale invita a girarlo, perché in orizzontale il campo visivo passa da circa 41° a 100°. Si può guidare anche in verticale.
+
+La disposizione è quella di `joy_to_cmdvel.py`, usata dai piloti. Senza comando verticale Nereo mantiene la profondità.
+
+- **Fisica.** `dynamics.js` non dipende da Three.js e si prova con `node scripts/drive.mjs`. Massa, disposizione dei motori e limite dei PWM sono quelli del veicolo. La rotazione è ricavata dalle virate del pilota nella prova in piscina del 9 dicembre 2026 (63 finestre di 4 s, R² 0,71, errore mediano 7°). Nereo non misura la propria velocità, quindi resistenza e velocità massima, circa 1 m/s, sono stime.
+- **Scena.** `scene.js` disegna tutto con Three.js, senza texture. La posidonia è una sola zolla di ciuffi che segue la camera. `seabed` è scritta due volte, in JavaScript e in GLSL: vanno cambiate insieme. Oggetti e scogli sono in `dynamics.js`. Se i fotogrammi rallentano, risoluzione e numero di ciuffi scendono da soli.
+- **Come ci si arriva.** Nella home: la fascia “Now drive it.” dopo il disegno (`src/app/home/Plunge.jsx`), che usa `poster.webp` senza caricare il 3D. Poi menu e footer. `opengraph-image.jpg` è l’anteprima quando si condivide il link.
+- **Ripieghi.** Senza WebGL resta `poster.webp` con un rimando alla home. Se manca il modello l’immersione funziona lo stesso, senza vista esterna. Con movimento ridotto acqua e piante restano ferme e il cambio di vista è immediato.
+
+`public/models/NEREO_drive.glb` (35.047 triangoli, un solo materiale, 127 KB) si ricava da `NEREO_scroll.glb`, con un errore massimo di 2 mm:
+
+```sh
+npm install --no-save @gltf-transform/core@4 @gltf-transform/functions@4 @gltf-transform/extensions@4 meshoptimizer@1
+node scripts/light-model.mjs public/models/NEREO_scroll.glb public/models/NEREO_drive.glb 0.002
+```
 
 ## Join us
 
